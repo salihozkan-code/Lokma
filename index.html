@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lokma — Taste the Moment</title>
+  <meta name="description" content="Lokma is a modern dessert shop for freshly made treats and joyful moments." />
+  <style>
+    : * { box-sizing: border-box; }
+    :root {
+      --ink:#182018;
+      --cream:#f7f2e8;
+      --orange:#d75b30;
+      --gold:#efb94d;
+      --green:#7f9348;
+      --line:rgba(24,32,24,.13);
+    }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:Georgia, 'Times New Roman', serif; color:var(--ink); background:var(--cream); }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(1160px, calc(100% - 40px)); margin:auto; }
+    header { height:78px; display:flex; align-items:center; border-bottom:1px solid var(--line); }
+    nav { display:flex; align-items:center; justify-content:space-between; width:100%; }
+    .logo { display:flex; align-items:center; gap:10px; font-size:28px; font-weight:700; }
+    .logo-mark { width:34px; height:34px; border-radius:50%; background:var(--orange); position:relative; box-shadow:inset 0 -7px rgba(0,0,0,.08); }
+    .logo-mark:after { content:""; position:absolute; width:8px; height:8px; border-radius:50%; background:var(--gold); left:13px; top:-5px; box-shadow:0 0 0 4px var(--cream); }
+    .nav-links { display:flex; gap:28px; font-family:Arial,sans-serif; font-size:14px; }
+    .button { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 22px; border-radius:999px; border:1px solid var(--ink); font-family:Arial,sans-serif; font-weight:700; transition:.2s; }
+    .button:hover { transform:translateY(-2px); }
+    .button.primary { background:var(--ink); color:white; }
+    .hero { min-height:650px; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:48px; padding:70px 0; }
+    .eyebrow { color:var(--orange); font-family:Arial,sans-serif; font-size:13px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    h1 { font-size:clamp(58px, 7vw, 92px); line-height:.91; letter-spacing:-.055em; margin:18px 0 24px; max-width:650px; }
+    .hero p { max-width:520px; font-size:20px; line-height:1.6; opacity:.72; }
+    .hero-actions { display:flex; gap:12px; margin-top:34px; }
+    .hero-art { height:510px; position:relative; border-radius:250px 250px 34px 34px; background:var(--gold); overflow:hidden; }
+    .plate { position:absolute; width:390px; height:390px; border-radius:50%; background:#fffaf0; left:50%; top:54%; transform:translate(-50%, -50%); box-shadow:0 24px 40px rgba(91,54,20,.16); }
+    .treat { position:absolute; width:78px; height:78px; border-radius:50%; background:linear-gradient(145deg,#e8a66b,#9e4727); box-shadow:0 8px 12px rgba(76,38,20,.18), inset 5px 5px 10px rgba(255,255,255,.25); }
+    .treat:nth-child(1){ left:90px; top:70px; }.treat:nth-child(2){ left:180px; top:62px; }.treat:nth-child(3){ right:62px; top:112px; }.treat:nth-child(4){ left:65px; top:165px; }.treat:nth-child(5){ left:154px; top:155px; }.treat:nth-child(6){ right:70px; top:205px; }.treat:nth-child(7){ left:110px; bottom:48px; }.treat:nth-child(8){ left:205px; bottom:48px; }
+    .spark { position:absolute; width:26px; height:26px; border:3px solid var(--ink); border-radius:50%; right:24px; top:70px; }
+    .section { padding:90px 0; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; margin-bottom:34px; }
+    h2 { font-size:52px; letter-spacing:-.04em; margin:8px 0 0; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .card { min-height:360px; border:1px solid var(--line); border-radius:24px; padding:18px; background:#fffaf2; }
+    .card-art { height:230px; border-radius:16px; background:var(--orange); margin-bottom:18px; display:grid; place-items:center; overflow:hidden; }
+    .card:nth-child(2) .card-art { background:var(--green); }.card:nth-child(3) .card-art { background:#d6a96b; }
+    .mini-plate { width:170px; height:170px; border-radius:50%; background:#fff9ea; box-shadow:0 16px 24px rgba(50,30,10,.15); display:grid; grid-template-columns:repeat(3,42px); gap:6px; place-content:center; }
+    .mini-plate i { width:42px; height:42px; border-radius:50%; background:#b85c35; box-shadow:inset 4px 4px 8px rgba(255,255,255,.22); }
+    .card h3 { margin:0 0 6px; font-size:24px; }.card p { margin:0; font-family:Arial,sans-serif; opacity:.65; line-height:1.5; }
+    .story { background:var(--ink); color:var(--cream); }
+    .story-grid { display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center; }
+    .story-art { height:420px; border-radius:50% 50% 24px 24px; background:var(--orange); position:relative; }
+    .story-art:before { content:""; position:absolute; width:260px; height:260px; border-radius:50%; background:var(--cream); left:50%; top:50%; transform:translate(-50%,-50%); }
+    .story-art:after { content:""; position:absolute; width:190px; height:190px; border-radius:50%; background:repeating-radial-gradient(circle,#a94d2f 0 18px,#d27a45 19px 24px); left:50%; top:50%; transform:translate(-50%,-50%); }
+    .story p { line-height:1.8; opacity:.78; max-width:520px; }
+    footer { padding:28px 0; border-top:1px solid var(--line); font-family:Arial,sans-serif; font-size:13px; }
+    .footer-row { display:flex; justify-content:space-between; }
+    @media (max-width:800px) { .nav-links { display:none; } .hero,.story-grid { grid-template-columns:1fr; } .hero { padding:48px 0; } .hero-art { height:430px; } .plate { width:320px; height:320px; } h1 { font-size:58px; } .cards { grid-template-columns:1fr; } .section-head { align-items:start; } }
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><nav><a class="logo" href="#"><span class="logo-mark"></span>Lokma</a><div class="nav-links"><a href="#menu">Menu</a><a href="#story">Our story</a><a href="#visit">Visit</a></div><a class="button" href="#menu">Order now</a></nav></div></header>
+  <main>
+    <div class="wrap hero">
+      <div><div class="eyebrow">Freshly made every day</div><h1>A little bite of joy.</h1><p>Crisp outside, warm and tender within. Lokma made the traditional way, served with a modern twist.</p><div class="hero-actions"><a class="button primary" href="#menu">Explore the menu</a><a class="button" href="#story">Our story</a></div></div>
+      <div class="hero-art" aria-label="Fresh lokma on a plate"><div class="plate"><i class="treat"></i><i class="treat"></i><i class="treat"></i><i class="treat"></i><i class="treat"></i><i class="treat"></i><i class="treat"></i><i class="treat"></i></div><span class="spark"></span></div>
+    </div>
+    <section class="section" id="menu"><div class="wrap"><div class="section-head"><div><div class="eyebrow">From our kitchen</div><h2>Choose your joy</h2></div><a class="button" href="#">View full menu</a></div><div class="cards"><article class="card"><div class="card-art"><div class="mini-plate"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><h3>Classic Honey</h3><p>Golden lokma, wild honey & pistachio.</p></article><article class="card"><div class="card-art"><div class="mini-plate"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><h3>Pistachio Dream</h3><p>Roasted pistachio cream and sea salt.</p></article><article class="card"><div class="card-art"><div class="mini-plate"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><h3>Chocolate Cloud</h3><p>Dark chocolate, hazelnut & vanilla.</p></article></div></div></section>
+    <section class="section story" id="story"><div class="wrap story-grid"><div class="story-art"></div><div><div class="eyebrow">Made for sharing</div><h2>Tradition with a playful spirit.</h2><p>Lokma began as a simple ritual—small bites made to mark the sweetest moments. We keep that generous spirit alive, mixing time-honoured recipes with unexpected flavours.</p><a class="button" style="color:white;border-color:rgba(255,255,255,.5)" href="#visit">Find us</a></div></div></section>
+  </main>
+  <footer id="visit"><div class="wrap footer-row"><span>© 2026 Lokma</span><span>Fresh bites. Happy hearts.</span></div></footer>
+</body>
+</html>
